@@ -1,28 +1,45 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Sobre from "./pages/Sobre";
-import Especialidade from "../src/pages/Especialidade";
-import Certificacoes from "./pages/Certificacoes";
-import Contato from "./pages/Contato";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
+import Treatments from "./components/sections/Treatments";
+import Differentials from "./components/sections/Differentials";
+import PatientJourney from "./components/sections/PatientJourney";
+import Contact from "./components/sections/Contact";
 
 function App() {
-    return (
-        <div>
-            <Header />
-            <main className="min-h-screen">
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/sobre" element={<Sobre />} />
-                    <Route path="/especialidade" element={<Especialidade />} />
-                    <Route path="/certificacoes" element={<Certificacoes />} />
-                    <Route path="/contato" element={<Contato />} />
-                </Routes>
-            </main>
-            <Footer />
-        </div>
-    );
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    AOS.init({
+      duration: 800,
+      once: true,
+      disable: prefersReducedMotion,
+    });
+  }, []);
+
+  return (
+    <div>
+      <a href="#main" className="skip-link">
+        Pular para o conteúdo
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <About />
+        <Treatments />
+        <Differentials />
+        <PatientJourney />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 export default App;
